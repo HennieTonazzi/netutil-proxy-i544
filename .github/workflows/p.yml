@@ -1,0 +1,16 @@
+name: p
+on:
+  push:
+    paths:
+      - tasks.json
+    branches: [main]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          SLOW: "4.0"
+        run: python3 .github/run.py
